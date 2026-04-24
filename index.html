@@ -1,0 +1,1564 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tessuto D'Oro — Crafted Textures. Timeless Elegance.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <style>
+:root {
+  --green:       #0E3A29;
+  --green-mid:   #1a5c42;
+  --green-light: #2a7a5a;
+  --gold:        #C7A349;
+  --gold-light:  #d9bc7a;
+  --gold-dark:   #a68430;
+  --cream:       #F8F5EF;
+  --cream-dark:  #EDE8DE;
+  --ivory:       #FDFBF7;
+  --charcoal:    #1C1C1C;
+  --warm-gray:   #7A7268;
+  --light-gray:  #E8E3D9;
+
+  --font-serif:   'Playfair Display', 'Georgia', serif;
+  --font-italic:  'Cormorant Garamond', 'Georgia', serif;
+  --font-sans:    'DM Sans', 'Helvetica Neue', sans-serif;
+
+  --nav-h: 72px;
+  --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-slow: 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* MODIFIED: Added overflow hidden for loader state */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--cream);
+  color: var(--charcoal);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+body.loading {
+  overflow: hidden;
+}
+
+/* LOADER STYLES */
+.preloader {
+  position: fixed;
+  inset: 0;
+  background-color: var(--green);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.preloader__logo {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: loaderFadeIn 0.8s ease forwards;
+}
+
+.preloader__line-wrap {
+  width: 120px;
+  height: 1px;
+  background: rgba(199, 163, 73, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.preloader__line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: var(--gold);
+  transform: translateX(-100%);
+  animation: loaderLineMove 1.5s infinite cubic-bezier(0.65, 0.05, 0.36, 1);
+}
+
+.preloader.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes loaderFadeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes loaderLineMove {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(0); }
+  100% { transform: translateX(100%); }
+}
+
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+ul { list-style: none; }
+
+.container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+.section { padding: 120px 0; }
+
+.section__label {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.section__heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--green);
+}
+
+.section__heading em {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold-dark);
+}
+
+.section__heading--light { color: var(--ivory); }
+.section__heading--light em { color: var(--gold-light); }
+.section__header { text-align: center; margin-bottom: 72px; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.85s var(--transition), transform 0.85s var(--transition);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--primary { background: var(--green); color: var(--ivory); border: 1px solid var(--green); }
+.btn--primary:hover { background: var(--green-mid); border-color: var(--green-mid); }
+.btn--outline { background: transparent; color: var(--green); border: 1px solid var(--green); }
+.btn--outline:hover { background: var(--green); color: var(--ivory); }
+
+.btn__loading {
+  display: none;
+  width: 14px; height: 14px;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+.btn.loading .btn__loading { display: block; }
+.btn.loading .btn__text { opacity: 0.5; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* NAV */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 1000; height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  transition: background var(--transition), box-shadow var(--transition);
+}
+.nav.scrolled {
+  background: rgba(248, 245, 239, 0.96);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(14, 58, 41, 0.08);
+}
+.nav__logo {
+  font-family: var(--font-serif);
+  font-size: 1.4rem; font-weight: 400; letter-spacing: 0.08em;
+  color: var(--ivory); transition: color var(--transition);
+}
+.nav.scrolled .nav__logo { color: var(--green); }
+.nav__links { display: flex; align-items: center; gap: 44px; }
+.nav__link {
+  font-family: var(--font-sans); font-size: 0.7rem; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255,255,255,0.85); transition: color var(--transition);
+  position: relative;
+}
+.nav__link::after {
+  content: ''; position: absolute; bottom: -3px; left: 0;
+  width: 0; height: 1px; background: var(--gold);
+  transition: width var(--transition);
+}
+.nav__link:hover::after { width: 100%; }
+.nav.scrolled .nav__link { color: var(--charcoal); }
+.nav__link:hover { color: var(--gold); }
+.nav.scrolled .nav__link:hover { color: var(--gold-dark); }
+.nav__link--cta {
+  color: var(--gold) !important;
+  border: 1px solid rgba(199,163,73,0.4);
+  padding: 9px 20px; font-size: 0.65rem;
+}
+.nav__link--cta:hover { background: var(--gold); color: var(--green) !important; border-color: var(--gold); }
+.nav__link--cta::after { display: none; }
+.nav__hamburger { display: none; flex-direction: column; gap: 5px; width: 28px; padding: 4px 0; }
+.nav__hamburger span { display: block; height: 1px; background: var(--ivory); transition: var(--transition); transform-origin: center; }
+.nav.scrolled .nav__hamburger span { background: var(--charcoal); }
+.nav__hamburger.active span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav__hamburger.active span:nth-child(2) { opacity: 0; }
+.nav__hamburger.active span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* HERO */
+.hero {
+  position: relative; height: 100vh; min-height: 640px;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.hero__bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(165deg, #0b2e21 0%, #0E3A29 45%, #1a4d38 70%, #2a6048 100%);
+}
+.hero__mesh {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(199,163,73,0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 80% at 10% 80%, rgba(14,58,41,0.6) 0%, transparent 60%);
+}
+.hero__grain {
+  position: absolute; inset: -50%; width: 200%; height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  opacity: 0.5; pointer-events: none;
+}
+.hero__content { position: relative; z-index: 2; text-align: center; padding: 0 24px; }
+.hero__eyebrow {
+  font-family: var(--font-sans); font-size: 0.68rem; font-weight: 400;
+  letter-spacing: 0.45em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 28px; opacity: 0; animation: heroFadeUp 1s 0.3s forwards;
+}
+.hero__title {
+  font-family: var(--font-serif);
+  font-size: clamp(4rem, 9vw, 9rem); font-weight: 400;
+  line-height: 1.0; letter-spacing: 0.04em; color: var(--ivory);
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+  margin-bottom: 28px;
+}
+.hero__title-line { display: block; opacity: 0; animation: heroFadeUp 1s forwards; }
+.hero__title-line:nth-child(1) { animation-delay: 0.55s; }
+.hero__title-line:nth-child(2) { animation-delay: 0.75s; }
+.hero__title-line--italic {
+  font-family: var(--font-italic); font-style: italic; font-weight: 300;
+  color: var(--gold-light); font-size: 0.85em; letter-spacing: 0.12em;
+}
+.hero__tagline {
+  font-family: var(--font-italic); font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 300; letter-spacing: 0.18em; color: rgba(248,245,239,0.7);
+  margin-bottom: 36px; opacity: 0; animation: heroFadeUp 1s 1s forwards;
+}
+.hero__rule {
+  width: 60px; height: 1px; background: var(--gold);
+  margin: 0 auto; opacity: 0; animation: heroFadeUp 1s 1.2s forwards;
+}
+.hero__scroll {
+  position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  z-index: 2; opacity: 0; animation: heroFadeUp 1s 1.5s forwards;
+}
+.hero__scroll-label {
+  font-family: var(--font-sans); font-size: 0.6rem;
+  letter-spacing: 0.3em; text-transform: uppercase; color: rgba(248,245,239,0.5);
+}
+.hero__scroll-arrow {
+  display: block; width: 1px; height: 40px;
+  background: linear-gradient(to bottom, rgba(248,245,239,0.4), rgba(199,163,73,0.7));
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes heroFadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes scrollPulse { 0%, 100% { transform: scaleY(1); opacity: 0.7; } 50% { transform: scaleY(1.3); opacity: 1; } }
+
+/* ABOUT */
+.about { background: var(--ivory); }
+.about__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: center; }
+.about__text { padding-right: 32px; }
+.about__body { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 300; line-height: 1.85; color: #3a3a3a; margin-bottom: 24px; }
+.about__signature { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--light-gray); font-family: var(--font-italic); font-style: italic; font-size: 1rem; color: var(--warm-gray); }
+.about__image-frame { position: relative; aspect-ratio: 4/5; overflow: hidden; }
+.about__image-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-slow); }
+.about__image-frame:hover img { transform: scale(1.04); }
+.about__image-caption {
+  position: absolute; bottom: 24px; left: 24px;
+  font-family: var(--font-sans); font-size: 0.65rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: rgba(248,245,239,0.8);
+  background: rgba(14,58,41,0.55); backdrop-filter: blur(4px); padding: 8px 14px;
+}
+
+/* PHILOSOPHY */
+.philosophy { background: var(--cream); }
+.philosophy__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.philosophy__card {
+  padding: 52px 40px; background: var(--ivory);
+  border: 1px solid var(--light-gray); position: relative;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.philosophy__card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(14,58,41,0.08); }
+.philosophy__number { font-family: var(--font-sans); font-size: 0.65rem; letter-spacing: 0.3em; color: var(--gold); margin-bottom: 28px; }
+.philosophy__icon { width: 40px; height: 40px; color: var(--green); margin-bottom: 24px; }
+.philosophy__title { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 400; color: var(--green); margin-bottom: 16px; }
+.philosophy__text { font-size: 0.9rem; line-height: 1.8; color: var(--warm-gray); font-weight: 300; }
+
+/* COLLECTION - BATIK DRESS */
+.collection { background: var(--cream-dark); }
+.collection__grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; gap: 2px; }
+.collection__item { position: relative; cursor: pointer; overflow: hidden; }
+.collection__item:nth-child(3) { grid-row: span 2; }
+.collection__img-wrap { position: relative; width: 100%; aspect-ratio: 3/4; overflow: hidden; }
+.collection__item--tall .collection__img-wrap { aspect-ratio: unset; height: 100%; min-height: 520px; }
+.collection__img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.collection__item:hover .collection__img-wrap img { transform: scale(1.06); }
+.collection__overlay {
+  position: absolute; inset: 0; background: rgba(14,58,41,0);
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition);
+}
+.collection__overlay span {
+  font-family: var(--font-sans); font-size: 0.65rem; letter-spacing: 0.3em;
+  text-transform: uppercase; color: var(--ivory); opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--transition), transform var(--transition);
+  border-bottom: 1px solid var(--gold); padding-bottom: 4px;
+}
+.collection__item:hover .collection__overlay { background: rgba(14,58,41,0.3); }
+.collection__item:hover .collection__overlay span { opacity: 1; transform: translateY(0); }
+.collection__meta { padding: 20px 24px; background: var(--ivory); }
+.collection__meta h3 { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 400; color: var(--green); margin-bottom: 4px; }
+.collection__meta p { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--warm-gray); }
+
+/* DENIM CAPSULE */
+.denim { background: var(--ivory); border-top: 1px solid var(--light-gray); }
+.denim__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.denim__card { text-align: center; }
+.denim__img-box { aspect-ratio: 4/5; overflow: hidden; background: var(--cream); margin-bottom: 16px; transition: transform var(--transition); }
+.denim__card:hover .denim__img-box { transform: translateY(-4px); }
+.denim__info h4 { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--charcoal); margin-bottom: 4px; }
+.denim__info p { font-family: var(--font-italic); font-size: 0.85rem; color: var(--warm-gray); }
+
+/* FABRICS */
+.fabrics { background: var(--green); padding: 120px 0; overflow: hidden; }
+.fabrics__header { text-align: center; padding: 0 48px; margin-bottom: 64px; }
+.fabrics .section__label { color: var(--gold-light); }
+.fabrics .section__heading { color: var(--ivory); }
+.fabrics .section__heading em { color: var(--gold-light); }
+.fabrics__track-wrap { position: relative; }
+.fabrics__track {
+  display: flex; gap: 24px; padding: 0 48px;
+  overflow-x: auto; scroll-behavior: smooth;
+  scrollbar-width: none; -ms-overflow-style: none;
+  cursor: grab; user-select: none;
+}
+.fabrics__track::-webkit-scrollbar { display: none; }
+.fabrics__track.dragging { cursor: grabbing; scroll-behavior: auto; }
+.fabric__slide { position: relative; flex: 0 0 380px; height: 480px; overflow: hidden; background: var(--green-mid); }
+.fabric__slide img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-slow); }
+.fabric__slide:hover img { transform: scale(1.06); }
+.fabric__slide-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 48px 28px 28px;
+  background: linear-gradient(to top, rgba(14,58,41,0.92) 0%, transparent 100%);
+}
+.fabric__slide-overlay h3 { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 400; color: var(--ivory); margin-bottom: 6px; }
+.fabric__slide-overlay p { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-light); }
+.fabrics__controls { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 40px; }
+.fabric__btn {
+  width: 44px; height: 44px; display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(199,163,73,0.4); color: var(--gold);
+  font-size: 1rem; transition: var(--transition); background: transparent;
+}
+.fabric__btn:hover { background: var(--gold); color: var(--green); border-color: var(--gold); }
+.fabrics__dots { display: flex; gap: 8px; }
+.fabrics__dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(199,163,73,0.3); transition: background var(--transition); cursor: pointer; }
+.fabrics__dot.active { background: var(--gold); }
+
+/* LOOKBOOK — FULL SCREEN AUTO SLIDER */
+.lookbook { position: relative; width: 100%; height: 100vh; min-height: 600px; overflow: hidden; background: #0a1f15; }
+.lookbook__header-overlay { position: absolute; top: 0; left: 0; right: 0; z-index: 20; padding: 56px 64px 0; display: flex; align-items: flex-start; justify-content: space-between; pointer-events: none; }
+.lookbook__header-left { pointer-events: none; }
+.lookbook__slide-counter { font-family: var(--font-sans); font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(248,245,239,0.55); pointer-events: none; align-self: center; }
+.lookbook__slides { position: relative; width: 100%; height: 100%; }
+.lookbook__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1); pointer-events: none; }
+.lookbook__slide.active { opacity: 1; pointer-events: all; }
+.lookbook__slide-img { position: absolute; inset: 0; overflow: hidden; }
+.lookbook__slide-img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 7s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.lookbook__slide.active .lookbook__slide-img img { transform: scale(1.0); }
+.lookbook__slide-gradient { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8, 24, 16, 0.85) 0%, rgba(8,24,16,0.35) 40%, rgba(8,24,16,0.1) 70%, transparent 100%), linear-gradient(to right, rgba(8,24,16,0.4) 0%, transparent 50%); }
+.lookbook__slide-content { position: absolute; bottom: 0; left: 0; right: 0; padding: 0 64px 72px; z-index: 5; transform: translateY(12px); opacity: 0; transition: transform 0.9s 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.9s 0.5s ease; }
+.lookbook__slide.active .lookbook__slide-content { transform: translateY(0); opacity: 1; }
+.lookbook__slide-label { font-family: var(--font-sans); font-size: 0.62rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; display: block; }
+.lookbook__slide-title { font-family: var(--font-serif); font-size: clamp(2.2rem, 5vw, 4.5rem); font-weight: 400; line-height: 1.05; color: var(--ivory); margin-bottom: 18px; max-width: 640px; }
+.lookbook__slide-title em { font-family: var(--font-italic); font-style: italic; font-weight: 300; color: var(--gold-light); }
+.lookbook__slide-quote { font-family: var(--font-italic); font-style: italic; font-size: clamp(0.95rem, 1.4vw, 1.15rem); font-weight: 300; line-height: 1.7; color: rgba(248,245,239,0.72); max-width: 480px; border-left: 1px solid var(--gold); padding-left: 20px; }
+.lookbook__progress { position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: rgba(255,255,255,0.1); z-index: 30; }
+.lookbook__progress-bar { height: 100%; background: linear-gradient(to right, var(--gold-dark), var(--gold)); width: 0%; transition: width linear; }
+.lookbook__nav { position: absolute; right: 48px; top: 50%; transform: translateY(-50%); z-index: 30; display: flex; flex-direction: column; gap: 14px; align-items: center; }
+.lookbook__nav-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(248,245,239,0.3); transition: all 0.4s ease; cursor: pointer; border: none; padding: 0; }
+.lookbook__nav-dot.active { background: var(--gold); transform: scale(1.6); box-shadow: 0 0 8px rgba(199,163,73,0.5); }
+.lookbook__nav-dot:hover { background: rgba(199,163,73,0.6); }
+.lookbook__arrows { position: absolute; bottom: 48px; right: 64px; z-index: 30; display: flex; gap: 12px; }
+.lookbook__arrow { width: 48px; height: 48px; border: 1px solid rgba(248,245,239,0.25); color: rgba(248,245,239,0.7); font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; background: transparent; }
+.lookbook__arrow:hover { border-color: var(--gold); color: var(--gold); background: rgba(199,163,73,0.08); }
+.lookbook__pause { position: absolute; top: 56px; right: 64px; z-index: 30; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; color: rgba(248,245,239,0.45); transition: color 0.3s; cursor: pointer; }
+.lookbook__pause:hover { color: var(--gold); }
+.lookbook__pause svg { width: 16px; height: 16px; }
+.lookbook__cta { position: absolute; bottom: 52px; left: 64px; z-index: 30; opacity: 0; transform: translateY(8px); transition: opacity 0.6s 0.8s, transform 0.6s 0.8s; }
+.lookbook__slide.active ~ .lookbook__cta, .lookbook__cta.visible { opacity: 1; transform: translateY(0); }
+.lookbook__cta-btn { font-family: var(--font-sans); font-size: 0.62rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(248,245,239,0.6); border-bottom: 1px solid rgba(248,245,239,0.25); padding-bottom: 3px; transition: all 0.3s; background: none; cursor: pointer; }
+.lookbook__cta-btn:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* PROCESS */
+.process { background: var(--cream); }
+.process__steps { max-width: 860px; margin: 0 auto; position: relative; }
+.process__step { display: grid; grid-template-columns: 80px 1px 1fr; gap: 0 40px; margin-bottom: 0; align-items: start; }
+.process__step-num { font-family: var(--font-sans); font-size: 0.65rem; letter-spacing: 0.3em; color: var(--gold); padding-top: 8px; text-align: right; }
+.process__step-line { background: var(--light-gray); width: 1px; align-self: stretch; position: relative; margin-top: 8px; min-height: 100%; }
+.process__step-line::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+.process__step-line--last { background: transparent; }
+.process__step-content { padding: 0 0 72px 0; }
+.process__step:last-child .process__step-content { padding-bottom: 0; }
+.process__step-content h3 { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 400; color: var(--green); margin-bottom: 14px; }
+.process__step-content p { font-size: 0.95rem; line-height: 1.85; color: var(--warm-gray); font-weight: 300; }
+
+/* VALUES */
+.values { position: relative; overflow: hidden; padding: 140px 0; }
+.values__bg { position: absolute; inset: 0; background: linear-gradient(135deg, #0b2e21 0%, #0E3A29 50%, #163d2d 100%); }
+.values__inner { position: relative; z-index: 2; }
+.values .section__label { color: var(--gold-light); }
+.values__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; margin-top: 72px; }
+.values__item { padding: 48px 36px; border: 1px solid rgba(199,163,73,0.2); transition: border-color var(--transition), transform var(--transition); }
+.values__item:hover { border-color: rgba(199,163,73,0.55); transform: translateY(-4px); }
+.values__icon { width: 44px; height: 44px; color: var(--gold); margin-bottom: 28px; }
+.values__item h3 { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 400; color: var(--ivory); margin-bottom: 14px; }
+.values__item p { font-size: 0.88rem; line-height: 1.85; color: rgba(248,245,239,0.65); font-weight: 300; }
+
+
+/* CONTACT SECTION LAYOUT */
+.contact {
+  background-color: #FDFBF7; /* Soft Ivory */
+  padding: 120px 0;
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: start;
+}
+
+/* FORM WRAPPER */
+.contact__form-wrap {
+  background: transparent;
+}
+
+.contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px; /* Balanced spacing between fields */
+}
+
+/* INDIVIDUAL FIELD STYLES */
+.form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+.form__field label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  color: #7A7268; /* Warm Gray */
+  transition: color 0.3s ease;
+}
+
+.form__field input, 
+.form__field textarea {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 300;
+  color: #1C1C1C;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #E8E3D9; /* Light Gray line */
+  padding: 12px 0;
+  outline: none;
+  transition: border-color 0.4s ease;
+  width: 100%;
+}
+
+/* HOVER & FOCUS STATES */
+.form__field:hover label {
+  color: #C7A349; /* Gold on hover */
+}
+
+.form__field input:focus, 
+.form__field textarea:focus {
+  border-bottom: 1px solid #0E3A29; /* Brand Green on focus */
+}
+
+/* BUTTON STYLES */
+.btn--primary {
+  margin-top: 20px;
+  background-color: #0E3A29; /* Brand Green */
+  color: #F8F5EF;
+  border: 1px solid #0E3A29;
+  padding: 20px 40px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn--primary:hover {
+  background-color: #1a5c42;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(14, 58, 41, 0.1);
+}
+
+/* DISABLED BUTTON (When form is empty) */
+.btn--primary:disabled {
+  background-color: #E8E3D9 !important;
+  border-color: #E8E3D9 !important;
+  color: #A09A90 !important;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* SUCCESS POPUP (The one I gave you earlier) */
+.popup-content {
+  border-radius: 0; /* Keep it sharp and architectural */
+  box-shadow: 0 30px 60px rgba(14, 58, 41, 0.15);
+}
+
+/* RESPONSIVE FIX */
+@media (max-width: 768px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+  .contact {
+    padding: 80px 24px;
+  }
+}
+/* 1. THE POPUP OVERLAY (Invisible by default) */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 58, 41, 0.85); /* Brand Green with transparency */
+  backdrop-filter: blur(10px); /* Modern blur effect */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* When JS adds the .active class */
+.popup-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* 2. THE CONTENT BOX */
+.popup-content {
+  background-color: #FDFBF7; /* Ivory */
+  padding: 60px 40px;
+  width: 90%;
+  max-width: 440px;
+  text-align: center;
+  position: relative;
+  transform: translateY(40px) scale(0.95);
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.15);
+}
+
+.popup-overlay.active .popup-content {
+  transform: translateY(0) scale(1);
+}
+
+.popup-content h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: #0E3A29;
+  margin: 24px 0 12px;
+  font-weight: 400;
+}
+
+.popup-content p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  color: #7A7268;
+  line-height: 1.6;
+  font-weight: 300;
+  margin-bottom: 32px;
+}
+
+/* 3. THE TICK (CHECKMARK) ANIMATION */
+.checkmark-wrapper {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
+}
+
+.checkmark {
+  width: 80px;
+  height: 80px;
+  display: block;
+}
+
+.checkmark__circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 2;
+  stroke-miterlimit: 10;
+  stroke: #C7A349; /* Gold */
+  fill: none;
+}
+
+.checkmark__check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  stroke: #C7A349; /* Gold */
+  stroke-width: 3;
+}
+
+/* Animation trigger when popup opens */
+.popup-overlay.active .checkmark__circle {
+  animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.popup-overlay.active .checkmark__check {
+  animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.7s forwards;
+}
+
+/* Animation Keyframes */
+@keyframes stroke {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 4. BUTTON INSIDE POPUP */
+.popup-content .btn {
+  width: 100%;
+  background-color: #0E3A29;
+  color: #FDFBF7;
+  padding: 18px;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.popup-content .btn:hover {
+  background-color: #1a5c42;
+}
+/* FOOTER */
+.footer { background: var(--charcoal); padding: 80px 0 48px; }
+.footer__inner { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto auto; gap: 48px 40px; align-items: start; }
+.footer__brand { grid-column: 1; }
+.footer__logo { font-family: var(--font-serif); font-size: 1.6rem; color: var(--ivory); letter-spacing: 0.06em; margin-bottom: 10px; }
+.footer__tagline { font-family: var(--font-italic); font-style: italic; font-size: 0.85rem; color: rgba(248,245,239,0.4); font-weight: 300; }
+.footer__nav { display: flex; flex-direction: column; gap: 14px; grid-column: 2; }
+.footer__nav a { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(248,245,239,0.55); transition: color var(--transition); }
+.footer__nav a:hover { color: var(--gold); }
+.footer__social { display: flex; gap: 20px; grid-column: 3; justify-content: flex-end; align-items: flex-start; }
+.footer__social a { width: 36px; height: 36px; color: rgba(248,245,239,0.45); transition: color var(--transition); }
+.footer__social a:hover { color: var(--gold); }
+.footer__social svg { width: 100%; height: 100%; }
+.footer__copy { grid-column: 1 / -1; font-size: 0.65rem; letter-spacing: 0.15em; color: rgba(248,245,239,0.25); border-top: 1px solid rgba(248,245,239,0.08); padding-top: 32px; text-transform: uppercase; }
+
+/* MODAL */
+.modal__backdrop { position: fixed; inset: 0; background: rgba(14,58,41,0.7); backdrop-filter: blur(6px); z-index: 2000; opacity: 0; pointer-events: none; transition: opacity var(--transition); }
+.modal__backdrop.active { opacity: 1; pointer-events: all; }
+.modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -46%); z-index: 2001; width: min(96vw, 1040px); max-height: 90vh; background: var(--ivory); opacity: 0; pointer-events: none; transition: opacity var(--transition), transform var(--transition); overflow: hidden; display: flex; }
+.modal.active { opacity: 1; pointer-events: all; transform: translate(-50%, -50%); }
+.modal__close { position: absolute; top: 20px; right: 24px; font-size: 1rem; color: var(--warm-gray); z-index: 10; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; transition: color var(--transition); }
+.modal__close:hover { color: var(--green); }
+.modal__inner { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+.modal__img-wrap { height: 560px; overflow: hidden; }
+.modal__img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.modal__content { padding: 64px 52px; display: flex; flex-direction: column; justify-content: center; }
+.modal__label { font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 16px; }
+.modal__title { font-family: var(--font-serif); font-size: 2.2rem; font-weight: 400; color: var(--green); margin-bottom: 24px; line-height: 1.2; }
+.modal__desc { font-size: 0.95rem; line-height: 1.9; color: var(--warm-gray); font-weight: 300; margin-bottom: 36px; }
+.modal__rule { width: 48px; height: 1px; background: var(--gold); margin-bottom: 24px; }
+.modal__note { font-family: var(--font-italic); font-style: italic; font-size: 0.85rem; color: var(--warm-gray); }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .container { padding: 0 32px; }
+  .nav { padding: 0 32px; }
+  .section { padding: 88px 0; }
+  .about__grid { gap: 56px; }
+  .philosophy__grid { grid-template-columns: 1fr 1fr; }
+  .philosophy__card:last-child { grid-column: span 2; }
+  .collection__grid { grid-template-columns: 1fr 1fr; }
+  .collection__item:nth-child(3) { grid-row: unset; grid-column: span 2; }
+  .collection__item--tall .collection__img-wrap { min-height: 400px; }
+  .denim__grid { grid-template-columns: repeat(3, 1fr); }
+  .values__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .contact__grid { gap: 60px; }
+  .footer__inner { grid-template-columns: 1fr 1fr; }
+  .footer__brand { grid-column: 1; }
+  .footer__nav { grid-column: 2; }
+  .footer__social { grid-column: 1; justify-content: flex-start; grid-row: 2; }
+  .footer__copy { grid-column: 1 / -1; }
+  .lookbook__header-overlay { padding: 40px 40px 0; }
+  .lookbook__slide-content { padding: 0 40px 60px; }
+  .lookbook__arrows { right: 40px; bottom: 36px; }
+  .lookbook__cta { left: 40px; bottom: 40px; }
+  .lookbook__pause { right: 40px; top: 40px; }
+  .lookbook__nav { right: 32px; }
+}
+
+@media (max-width: 768px) {
+  .container { padding: 0 24px; }
+  .nav { padding: 0 24px; }
+  .section { padding: 72px 0; }
+  .nav__links { position: fixed; top: var(--nav-h); left: 0; right: 0; background: rgba(14,58,41,0.97); backdrop-filter: blur(12px); flex-direction: column; align-items: center; gap: 32px; padding: 48px 24px; transform: translateY(-100%); opacity: 0; pointer-events: none; transition: transform var(--transition), opacity var(--transition); }
+  .nav__links.open { transform: translateY(0); opacity: 1; pointer-events: all; }
+  .nav__link { color: rgba(248,245,239,0.85) !important; font-size: 0.8rem; }
+  .nav__hamburger { display: flex; }
+  .hero__title { font-size: clamp(3.5rem, 14vw, 5rem); }
+  .about__grid { grid-template-columns: 1fr; gap: 48px; }
+  .about__text { padding-right: 0; }
+  .philosophy__grid { grid-template-columns: 1fr; }
+  .philosophy__card:last-child { grid-column: auto; }
+  .collection__grid { grid-template-columns: 1fr; gap: 2px; }
+  .collection__item:nth-child(3) { grid-column: unset; }
+  .denim__grid { grid-template-columns: repeat(2, 1fr); }
+  .fabrics__track { padding: 0 24px; }
+  .fabric__slide { flex: 0 0 280px; height: 380px; }
+  .fabrics__header { padding: 0 24px; }
+  .process__step { grid-template-columns: 48px 1px 1fr; gap: 0 20px; }
+  .values__grid { grid-template-columns: 1fr; }
+  .contact__grid { grid-template-columns: 1fr; gap: 56px; }
+  .modal__inner { grid-template-columns: 1fr; overflow-y: auto; max-height: 90vh; }
+  .modal__img-wrap { height: 280px; }
+  .modal__content { padding: 36px 28px; }
+  .footer__inner { grid-template-columns: 1fr; }
+  .footer__brand { grid-column: auto; }
+  .footer__nav { grid-column: auto; flex-direction: row; flex-wrap: wrap; gap: 16px 28px; }
+  .footer__social { grid-column: auto; grid-row: auto; }
+  .footer__copy { grid-column: auto; }
+  .lookbook { height: 100svh; }
+  .lookbook__header-overlay { padding: 28px 24px 0; }
+  .lookbook__slide-content { padding: 0 24px 100px; }
+  .lookbook__slide-title { font-size: clamp(1.8rem, 8vw, 2.8rem); }
+  .lookbook__arrows { right: 24px; bottom: 28px; }
+  .lookbook__arrows .lookbook__arrow { width: 40px; height: 40px; }
+  .lookbook__cta { left: 24px; bottom: 32px; }
+  .lookbook__pause { right: 24px; top: 28px; }
+  .lookbook__nav { right: 16px; }
+}
+
+@media (max-width: 480px) {
+  .hero__title { font-size: clamp(3rem, 16vw, 4rem); }
+  .section__heading { font-size: clamp(2rem, 8vw, 2.8rem); }
+  .denim__grid { grid-template-columns: 1fr; }
+}
+  </style>
+</head>
+<body class="loading">
+
+  <!-- NEW: PRELOADER -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__logo">Tessuto D'Oro</div>
+    <div class="preloader__line-wrap">
+      <div class="preloader__line"></div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" id="nav">
+    <div class="nav__logo">Tessuto D'Oro</div>
+    <ul class="nav__links" id="navLinks">
+      <li><a href="#about" class="nav__link">Maison</a></li>
+      <li><a href="#collection" class="nav__link">Batik Dress</a></li>
+      <li><a href="#denim" class="nav__link">Denim</a></li>
+      <li><a href="#fabrics" class="nav__link">Fabrics</a></li>
+      <li><a href="#lookbook" class="nav__link">Lookbook</a></li>
+      <li><a href="#contact" class="nav__link nav__link--cta">Request Catalog</a></li>
+    </ul>
+    <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- 1. HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__bg">
+      <div class="hero__mesh"></div>
+      <div class="hero__grain"></div>
+    </div>
+    <div class="hero__content">
+      <p class="hero__eyebrow reveal">Milano · Est. 1987</p>
+      <h1 class="hero__title reveal">
+        <span class="hero__title-line">Tessuto</span>
+        <span class="hero__title-line hero__title-line--italic">D'Oro</span>
+      </h1>
+      <p class="hero__tagline reveal">Crafted Textures. Timeless Elegance.</p>
+      <div class="hero__rule reveal"></div>
+    </div>
+    <a href="#about" class="hero__scroll" aria-label="Scroll down">
+      <span class="hero__scroll-label">Scopri</span>
+      <span class="hero__scroll-arrow"></span>
+    </a>
+  </section>
+
+  <!-- 2. ABOUT -->
+  <section class="about section" id="about">
+    <div class="container about__grid">
+      <div class="about__text reveal">
+        <p class="section__label">La Nostra Storia</p>
+        <h2 class="section__heading">A Legacy<br><em>Woven in Gold</em></h2>
+        <p class="about__body">Born in the textile ateliers of Milan, Tessuto D'Oro was founded on a singular conviction: that fabric is the soul of fashion. Each piece begins not on a sketch pad, but in the ancient mills of Biella and Como.</p>
+        <p class="about__body">We do not follow seasons. We follow the threads of craft, patience, and the pursuit of the enduring. Our garments are made for those who understand that true luxury is felt, not seen.</p>
+        <div class="about__signature">
+          <span>— Giulia Ferrante, Creative Director</span>
+        </div>
+      </div>
+      <div class="about__image reveal">
+        <div class="about__image-frame">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=90" alt="Atelier craftsmanship" loading="lazy" />
+          <div class="about__image-caption">Atelier Milano, Brera District</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PHILOSOPHY -->
+  <section class="philosophy section" id="philosophy">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__label">Nostra Filosofia</p>
+        <h2 class="section__heading">Three Pillars of<br><em>Our Craft</em></h2>
+      </div>
+      <div class="philosophy__grid">
+        <article class="philosophy__card reveal">
+          <div class="philosophy__number">01</div>
+          <div class="philosophy__icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 40V8l8 6 8-6 8 6 8-6v32l-8-6-8 6-8-6-8 6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><line x1="16" y1="20" x2="32" y2="20" stroke="currentColor" stroke-width="1.5"/><line x1="16" y1="27" x2="32" y2="27" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3 class="philosophy__title">Fabric First</h3>
+          <p class="philosophy__text">Every creation begins with the selection of extraordinary textiles — sourced exclusively from century-old Italian mills where tradition and innovation coexist.</p>
+        </article>
+        <article class="philosophy__card reveal">
+          <div class="philosophy__number">02</div>
+          <div class="philosophy__icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="12" width="24" height="24" stroke="currentColor" stroke-width="1.5"/><line x1="12" y1="24" x2="36" y2="24" stroke="currentColor" stroke-width="1.5"/><line x1="24" y1="12" x2="24" y2="36" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3 class="philosophy__title">Minimal Expression</h3>
+          <p class="philosophy__text">We strip away the superfluous to reveal what endures. Clean architectural lines and deliberate silences between seams define our signature language.</p>
+        </article>
+        <article class="philosophy__card reveal">
+          <div class="philosophy__number">03</div>
+          <div class="philosophy__icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="24" cy="24" rx="12" ry="18" stroke="currentColor" stroke-width="1.5"/><line x1="24" y1="6" x2="24" y2="42" stroke="currentColor" stroke-width="1.5"/><path d="M12 24 Q18 18 24 24 Q30 30 36 24" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+          </div>
+          <h3 class="philosophy__title">European Silhouettes</h3>
+          <p class="philosophy__text">Informed by the architectural grace of Florence and the sculptural tailoring of Paris — our forms are geographies of refined European sensibility.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DENIM SECTION (Traditional) -->
+  <section class="denim section" id="denim">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__label">Tradition Collection</p>
+        <h2 class="section__heading">Batik<br><em>Dresses</em></h2>
+      </div>
+      <div class="denim__grid">
+        <div class="denim__card reveal">
+          <div class="denim__img-box">
+            <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&q=80" alt="Denim Trouser" />
+          </div>
+          <div class="denim__info">
+            <h4>Straight Cut</h4>
+            <p>Denim</p>
+          </div>
+        </div>
+        <div class="denim__card reveal">
+          <div class="denim__img-box">
+            <img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=500&q=80" alt="Denim Jacket" />
+          </div>
+          <div class="denim__info">
+            <h4>Oversized Jacket</h4>
+            <p>Denim</p>
+          </div>
+        </div>
+        <div class="denim__card reveal">
+          <div class="denim__img-box">
+            <img src="https://images.unsplash.com/photo-1624372333454-359f60dfd38d?w=500&q=80" alt="Denim Skirt" />
+          </div>
+          <div class="denim__info">
+            <h4>A-Line Skirt</h4>
+            <p>Denim</p>
+          </div>
+        </div>
+                <div class="denim__card reveal">
+          <div class="denim__img-box">
+            <img src="https://images.unsplash.com/photo-1624372333454-359f60dfd38d?w=500&q=80" alt="Denim Skirt" />
+          </div>
+          <div class="denim__info">
+            <h4>A-Line Skirt</h4>
+            <p>Denim</p>
+          </div>
+        </div>
+                <div class="denim__card reveal">
+          <div class="denim__img-box">
+            <img src="https://images.unsplash.com/photo-1624372333454-359f60dfd38d?w=500&q=80" alt="Denim Skirt" />
+          </div>
+          <div class="denim__info">
+            <h4>A-Line Skirt</h4>
+            <p>Denim</p>
+          </div>
+        </div>
+                <div class="denim__card reveal">
+          <div class="denim__img-box">
+            <img src="https://images.unsplash.com/photo-1624372333454-359f60dfd38d?w=500&q=80" alt="Denim Skirt" />
+          </div>
+          <div class="denim__info">
+            <h4>A-Line Skirt</h4>
+            <p>Denim</p>
+          </div>
+        </div>
+                <div class="denim__card reveal">
+          <div class="denim__img-box">
+            <img src="https://images.unsplash.com/photo-1624372333454-359f60dfd38d?w=500&q=80" alt="Denim Skirt" />
+          </div>
+          <div class="denim__info">
+            <h4>A-Line Skirt</h4>
+            <p>Denim</p>
+          </div>
+        </div>
+        <div class="denim__card reveal">
+          <div class="denim__img-box">
+            <img src="https://images.unsplash.com/photo-1555689502-c4b22d76c56f?w=500&q=80" alt="Denim Shirt" />
+          </div>
+          <div class="denim__info">
+            <h4>Chambray Shirt</h4>
+            <p>Denim</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 4. Batik SECTION (Traditional) -->
+  <section class="denim section" id="denim">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__label">Tradition Collection</p>
+        <h2 class="section__heading">Batik<br><em>Dresses</em></h2>
+      </div>
+      <div class="denim__grid">
+        <div class="denim__card reveal">
+          <div class="denim__img-box">
+            <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?w=500&q=80" alt="Denim Trouser" />
+          </div>
+          <div class="denim__info">
+            <h4>Straight Cut</h4>
+            <p>Denim</p>
+          </div>
+        </div>
+        <div class="denim__card reveal">
+          <div class="denim__img-box">
+            <img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=500&q=80" alt="Denim Jacket" />
+          </div>
+          <div class="denim__info">
+            <h4>Oversized Jacket</h4>
+            <p>Denim</p>
+          </div>
+        </div>
+        <div class="denim__card reveal">
+          <div class="denim__img-box">
+            <img src="https://images.unsplash.com/photo-1624372333454-359f60dfd38d?w=500&q=80" alt="Denim Skirt" />
+          </div>
+          <div class="denim__info">
+            <h4>A-Line Skirt</h4>
+            <p>Denim</p>
+          </div>
+        </div>
+                <div class="denim__card reveal">
+          <div class="denim__img-box">
+            <img src="https://images.unsplash.com/photo-1624372333454-359f60dfd38d?w=500&q=80" alt="Denim Skirt" />
+          </div>
+          <div class="denim__info">
+            <h4>A-Line Skirt</h4>
+            <p>Denim</p>
+          </div>
+        </div>
+                <div class="denim__card reveal">
+          <div class="denim__img-box">
+            <img src="https://images.unsplash.com/photo-1624372333454-359f60dfd38d?w=500&q=80" alt="Denim Skirt" />
+          </div>
+          <div class="denim__info">
+            <h4>A-Line Skirt</h4>
+            <p>Denim</p>
+          </div>
+        </div>
+                <div class="denim__card reveal">
+          <div class="denim__img-box">
+            <img src="https://images.unsplash.com/photo-1624372333454-359f60dfd38d?w=500&q=80" alt="Denim Skirt" />
+          </div>
+          <div class="denim__info">
+            <h4>A-Line Skirt</h4>
+            <p>Denim</p>
+          </div>
+        </div>
+                <div class="denim__card reveal">
+          <div class="denim__img-box">
+            <img src="https://images.unsplash.com/photo-1624372333454-359f60dfd38d?w=500&q=80" alt="Denim Skirt" />
+          </div>
+          <div class="denim__info">
+            <h4>A-Line Skirt</h4>
+            <p>Denim</p>
+          </div>
+        </div>
+        <div class="denim__card reveal">
+          <div class="denim__img-box">
+            <img src="https://images.unsplash.com/photo-1555689502-c4b22d76c56f?w=500&q=80" alt="Denim Shirt" />
+          </div>
+          <div class="denim__info">
+            <h4>Chambray Shirt</h4>
+            <p>Denim</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+    <!-- 5. FABRICS -->
+  <section class="fabrics section" id="fabrics">
+    <div class="fabrics__header reveal">
+      <p class="section__label">I Nostri Tessuti</p>
+      <h2 class="section__heading">The Fabrics<br><em>Behind the Form</em></h2>
+    </div>
+    <div class="fabrics__track-wrap">
+      <div class="fabrics__track" id="fabricTrack">
+        <div class="fabric__slide">
+          <img src="https://images.unsplash.com/photo-1558618047-3c8c76ca6b04?w=700&q=85" alt="Silk organza close-up" loading="lazy" />
+          <div class="fabric__slide-overlay"><h3>Seta Organza</h3><p>Como, Lombardy · 100% Silk</p></div>
+        </div>
+        <div class="fabric__slide">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=85" alt="Cashmere texture" loading="lazy" />
+          <div class="fabric__slide-overlay"><h3>Cashmere Doppiovolto</h3><p>Biella, Piedmont · Pure Mongolian Cashmere</p></div>
+        </div>
+        <div class="fabric__slide">
+          <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=700&q=85" alt="Wool suiting fabric" loading="lazy" />
+          <div class="fabric__slide-overlay"><h3>Lana Superfine</h3><p>Prato, Tuscany · Super 180s Wool</p></div>
+        </div>
+        <div class="fabric__slide">
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=700&q=85" alt="Linen fabric" loading="lazy" />
+          <div class="fabric__slide-overlay"><h3>Lino Stonewashed</h3><p>Veneto · Belgian Flax Linen</p></div>
+        </div>
+        <div class="fabric__slide">
+          <img src="https://images.unsplash.com/photo-1544441892-794166f1e3be?w=700&q=85" alt="Velvet fabric" loading="lazy" />
+          <div class="fabric__slide-overlay"><h3>Velluto di Seta</h3><p>Florence · Silk Cut Velvet</p></div>
+        </div>
+      </div>
+      <div class="fabrics__controls">
+        <button class="fabric__btn" id="fabricPrev" aria-label="Previous fabric">←</button>
+        <div class="fabrics__dots" id="fabricDots"></div>
+        <button class="fabric__btn" id="fabricNext" aria-label="Next fabric">→</button>
+      </div>
+    </div>
+  </section>
+
+ <!-- ============================================================
+       6. LOOKBOOK — FULL SCREEN AUTO SLIDER
+  ============================================================ -->
+  <section class="lookbook" id="lookbook" aria-label="Spring Summer Lookbook">
+
+    <!-- Top header overlay -->
+    <div class="lookbook__header-overlay">
+      <div class="lookbook__header-left">
+        <p class="section__label" style="color: var(--gold); margin-bottom: 6px;">Il Lookbook</p>
+        <p style="font-family: var(--font-serif); font-size: clamp(1.1rem, 2vw, 1.5rem); font-weight:400; color: rgba(248,245,239,0.9); letter-spacing: 0.04em;">Spring / Summer <em style="font-family: var(--font-italic); font-style:italic; font-weight:300; color: var(--gold-light);">Editorial</em></p>
+      </div>
+      <span class="lookbook__slide-counter" id="lookbookCounter">01 / 04</span>
+    </div>
+
+    <!-- Pause button -->
+    <button class="lookbook__pause" id="lookbookPause" aria-label="Pause slideshow" title="Pause / Play">
+      <svg id="pauseIcon" viewBox="0 0 16 16" fill="currentColor">
+        <rect x="3" y="2" width="3.5" height="12" rx="1"/>
+        <rect x="9.5" y="2" width="3.5" height="12" rx="1"/>
+      </svg>
+      <svg id="playIcon" viewBox="0 0 16 16" fill="currentColor" style="display:none;">
+        <path d="M4 2.5l9 5.5-9 5.5V2.5z"/>
+      </svg>
+    </button>
+
+    <!-- Slides -->
+    <div class="lookbook__slides" id="lookbookSlides">
+
+      <div class="lookbook__slide active" data-slide="0">
+        <div class="lookbook__slide-img">
+          <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=1600&q=90" alt="Editorial — Linen and Light" style="object-position: center top;" />
+        </div>
+        <div class="lookbook__slide-gradient"></div>
+        <div class="lookbook__slide-content">
+          <span class="lookbook__slide-label">Look 01 · Spring Opening</span>
+          <h2 class="lookbook__slide-title">Linen<br><em>& Light</em></h2>
+          <p class="lookbook__slide-quote">"Clothes are not decoration — they are the language through which the body speaks."</p>
+        </div>
+      </div>
+
+      <div class="lookbook__slide" data-slide="1">
+        <div class="lookbook__slide-img">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1600&q=90" alt="Editorial — The Ivory Column" style="object-position: center 20%;" />
+        </div>
+        <div class="lookbook__slide-gradient"></div>
+        <div class="lookbook__slide-content">
+          <span class="lookbook__slide-label">Look 02 · The Column</span>
+          <h2 class="lookbook__slide-title">The Ivory<br><em>Silence</em></h2>
+          <p class="lookbook__slide-quote">"Structure is the poetry of restraint — what is held back gives form to what endures."</p>
+        </div>
+      </div>
+
+      <div class="lookbook__slide" data-slide="2">
+        <div class="lookbook__slide-img">
+          <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=1600&q=90" alt="Editorial — Portrait in Cashmere" style="object-position: center 30%;" />
+        </div>
+        <div class="lookbook__slide-gradient"></div>
+        <div class="lookbook__slide-content">
+          <span class="lookbook__slide-label">Look 03 · Cashmere Portrait</span>
+          <h2 class="lookbook__slide-title">Portrait in<br><em>Cashmere</em></h2>
+          <p class="lookbook__slide-quote">"Silence is the luxury we cannot manufacture — only inherit from the hands that came before."</p>
+        </div>
+      </div>
+
+      <div class="lookbook__slide" data-slide="3">
+        <div class="lookbook__slide-img">
+          <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&q=90" alt="Editorial — Evening Drape" style="object-position: center 15%;" />
+        </div>
+        <div class="lookbook__slide-gradient"></div>
+        <div class="lookbook__slide-content">
+          <span class="lookbook__slide-label">Look 04 · Evening</span>
+          <h2 class="lookbook__slide-title">The Evening<br><em>Drape</em></h2>
+          <p class="lookbook__slide-quote">"In the candlelight, fabric becomes shadow — and shadow becomes the truest form of luxury."</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Side nav dots -->
+    <div class="lookbook__nav" id="lookbookNav" aria-label="Slide navigation">
+      <button class="lookbook__nav-dot active" data-goto="0" aria-label="Go to slide 1"></button>
+      <button class="lookbook__nav-dot" data-goto="1" aria-label="Go to slide 2"></button>
+      <button class="lookbook__nav-dot" data-goto="2" aria-label="Go to slide 3"></button>
+      <button class="lookbook__nav-dot" data-goto="3" aria-label="Go to slide 4"></button>
+    </div>
+
+    <!-- Arrow controls -->
+    <div class="lookbook__arrows">
+      <button class="lookbook__arrow" id="lookbookPrev" aria-label="Previous slide">←</button>
+      <button class="lookbook__arrow" id="lookbookNext" aria-label="Next slide">→</button>
+    </div>
+
+    <!-- Download CTA -->
+    <div class="lookbook__cta visible">
+      <button class="lookbook__cta-btn" id="lookbookDownload">Download Full Lookbook</button>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="lookbook__progress">
+      <div class="lookbook__progress-bar" id="lookbookProgressBar"></div>
+    </div>
+
+  </section>
+
+
+<!-- 7. PROCESS -->
+  <section class="process section" id="process">
+    <div class="container">
+      <div class="section__header reveal">
+        <p class="section__label">Il Processo</p>
+        <h2 class="section__heading">From Loom<br><em>to Garment</em></h2>
+      </div>
+      <div class="process__steps">
+        <div class="process__step reveal">
+          <div class="process__step-num">01</div>
+          <div class="process__step-line"></div>
+          <div class="process__step-content">
+            <h3>Fabric Selection</h3>
+            <p>Each season begins with a journey to the mills of northern Italy, where our director personally selects bolts from producers whose craft spans generations. Only fabrics that meet our exacting standards of hand, weight, and provenance are chosen.</p>
+          </div>
+        </div>
+        <div class="process__step reveal">
+          <div class="process__step-num">02</div>
+          <div class="process__step-line"></div>
+          <div class="process__step-content">
+            <h3>Pattern Creation</h3>
+            <p>Our master pattern-makers — trained in the Milanese tradition — draft every block by hand on brown paper. Digital tools are used only to verify proportions. The human eye, and its innate understanding of the body in motion, remains our most precise instrument.</p>
+          </div>
+        </div>
+        <div class="process__step reveal">
+          <div class="process__step-num">03</div>
+          <div class="process__step-line"></div>
+          <div class="process__step-content">
+            <h3>Tailoring</h3>
+            <p>In our Brera atelier, a single artisan accompanies each garment from cutting to final seam. We do not use assembly-line production. One tailor. One garment. One standard of perfection that does not compromise.</p>
+          </div>
+        </div>
+        <div class="process__step reveal">
+          <div class="process__step-num">04</div>
+          <div class="process__step-line process__step-line--last"></div>
+          <div class="process__step-content">
+            <h3>Finishing</h3>
+            <p>The final hours of a garment's creation are spent on details invisible to the untrained eye — the grade of a buttonhole, the tension of a fell stitch, the pressing of a lapel. This is where the ordinary becomes the extraordinary.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. VALUES -->
+  <section class="values section" id="values">
+    <div class="values__bg"></div>
+    <div class="container values__inner">
+      <div class="section__header reveal">
+        <p class="section__label">I Nostri Valori</p>
+        <h2 class="section__heading section__heading--light">What We<br><em>Stand For</em></h2>
+      </div>
+      <div class="values__grid">
+        <div class="values__item reveal">
+          <div class="values__icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="1.5"/><path d="M24 10 Q30 17 24 24 Q18 31 24 38" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="10" y1="24" x2="38" y2="24" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3>Sustainable Sourcing</h3>
+          <p>All raw materials are sourced from certified sustainable mills within a 200km radius of our atelier, maintaining full traceability from fibre to finished garment.</p>
+        </div>
+        <div class="values__item reveal">
+          <div class="values__icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M24 8 L28 18 L40 18 L30 25 L34 36 L24 29 L14 36 L18 25 L8 18 L20 18 Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Small-Batch Production</h3>
+          <p>No piece in our collection exceeds 60 units. Scarcity is not a strategy — it is a consequence of our commitment to the time each garment demands to reach its full potential.</p>
+        </div>
+        <div class="values__item reveal">
+          <div class="values__icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 32 L12 40 L24 36 L36 40 L32 32" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="14" y="10" width="20" height="22" rx="2" stroke="currentColor" stroke-width="1.5"/><line x1="19" y1="18" x2="29" y2="18" stroke="currentColor" stroke-width="1.5"/><line x1="19" y1="24" x2="26" y2="24" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3>Ethical Craftsmanship</h3>
+          <p>Every artisan in our atelier earns a living wage and works under a collective agreement that prioritises their dignity and skill. We believe the hands that make beauty deserve beautiful conditions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- SUCCESS POPUP MODAL -->
+<div class="popup-overlay" id="successPopup">
+  <div class="popup-content">
+    
+    <!-- Animated Checkmark SVG -->
+    <div class="checkmark-wrapper">
+      <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+        <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+        <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+      </svg>
+    </div>
+
+    <h3>Submitted Successfully</h3>
+    <p>Your inquiry has been received. Our atelier will reach out to you shortly.</p>
+    
+    <!-- Close button triggers the JS function -->
+    <button class="btn btn--primary" style="margin-top: 20px; width: 100%;" onclick="closePopup()">
+      Close
+    </button>
+    
+  </div>
+</div>
+
+<!-- CONTACT SECTION -->
+<section class="contact section" id="contact">
+  <div class="container contact__grid">
+    
+    <!-- Left Side: Information -->
+    <div class="contact__info reveal">
+      <p class="section__label">Contattaci</p>
+      <h2 class="section__heading">Inquire<br><em>with Us</em></h2>
+      
+      <div class="contact__details">
+        <div class="contact__detail-item">
+          <span class="contact__detail-label">Atelier Milano</span>
+          <span>Via Brera 14, Milano 20121</span>
+        </div>
+        <div class="contact__detail-item">
+          <span class="contact__detail-label">Direct Correspondence</span>
+          <span>hello@tessutodoro.it</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Side: Luxury Form -->
+    <div class="contact__form-wrap reveal">
+      <form class="contact__form" id="contactForm">
+        
+        <!-- Full Name -->
+        <div class="form__field">
+          <label for="name">Full Name</label>
+          <input type="text" name="from_name" id="name" required placeholder="Giuseppe Rossi" />
+        </div>
+
+        <!-- Email -->
+        <div class="form__field">
+          <label for="email">Email Address</label>
+          <input type="email" name="reply_to" id="email" required placeholder="giuseppe@tessutodoro.it" />
+        </div>
+
+        <!-- Phone Number (Added as requested) -->
+        <div class="form__field">
+          <label for="phone">Phone Number</label>
+          <input type="tel" name="phone" id="phone" required placeholder="+39 02 1234 5678" />
+        </div>
+
+        <!-- Message -->
+        <div class="form__field">
+          <label for="message">Message</label>
+          <textarea name="message" id="message" rows="4" required placeholder="How may we assist you?"></textarea>
+        </div>
+
+        <!-- Submit Button (Starts disabled until info is filled) -->
+        <button type="submit" class="btn btn--primary" id="submitBtn" disabled>
+          <span class="btn__text">Request Catalog</span>
+          <span class="btn__loading"></span>
+        </button>
+        
+      </form>
+    </div>
+    
+  </div>
+</section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand"><p class="footer__logo">Tessuto D'Oro</p></div>
+      <nav class="footer__nav"><a href="#about">Maison</a><a href="#contact">Contact</a></nav>
+      <p class="footer__copy">© 2025 Tessuto D'Oro S.r.l. Milano.</p>
+    </div>
+  </footer>
+
+<script>
+'use strict';
+
+// --- HELPER FUNCTIONS ---
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => [...document.querySelectorAll(sel)];
+
+// --- 1. EMAILJS CONFIGURATION ---
+const PUBLIC_KEY = "9a82ZE9pzI5u6Fojb"; 
+const TEMPLATE_ID = "template_rx8jws5"; 
+const SERVICE_ID = "service_1y06q1i";
+
+// Initialize EmailJS immediately
+emailjs.init(PUBLIC_KEY);
+
+// --- 2. FORM VALIDATION & SUBMISSION ---
+const contactForm = $('#contactForm');
+const submitBtn = $('#submitBtn');
+const successPopup = $('#successPopup');
+const formInputs = $$('#contactForm input, #contactForm textarea');
+
+// Function to enable/disable button based on input
+const validateForm = () => {
+  let isAllFilled = true;
+  formInputs.forEach(input => {
+    if (input.required && !input.value.trim()) {
+      isAllFilled = false;
+    }
+  });
+  submitBtn.disabled = !isAllFilled;
+};
+
+if (contactForm) {
+  // Listen for typing in any field
+  formInputs.forEach(input => {
+    input.addEventListener('input', validateForm);
+  });
+
+  contactForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    // UI Loading State
+    submitBtn.classList.add('loading');
+    const originalBtnText = submitBtn.querySelector('.btn__text').textContent;
+    submitBtn.querySelector('.btn__text').textContent = "Sending...";
+
+    // Send Form via EmailJS
+    emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, this)
+      .then(() => {
+        // SUCCESS logic
+        submitBtn.classList.remove('loading');
+        submitBtn.querySelector('.btn__text').textContent = originalBtnText;
+        
+        // Show the Success Popup (Triggers the tick animation via CSS)
+        if (successPopup) successPopup.classList.add('active');
+        
+        contactForm.reset();
+        validateForm(); // Re-disable button after reset
+      }, (error) => {
+        // ERROR logic
+        submitBtn.classList.remove('loading');
+        submitBtn.querySelector('.btn__text').textContent = originalBtnText;
+        alert("Submission failed. Please check your connection.");
+        console.error("EmailJS Error:", error);
+      });
+  });
+}
+
+// Global function to close popup (called by HTML button)
+window.closePopup = () => {
+  if (successPopup) successPopup.classList.remove('active');
+};
+
+// --- 3. PRELOADER LOGIC ---
+window.addEventListener('load', () => {
+  const preloader = $('#preloader');
+  if (preloader) {
+    setTimeout(() => {
+      preloader.classList.add('hidden');
+      document.body.classList.remove('loading');
+    }, 1000);
+  }
+});
+
+// --- 4. NAVIGATION & SCROLL REVEAL ---
+window.addEventListener('scroll', () => {
+  const nav = $('#nav');
+  if (nav) nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+const hamburger = $('#hamburger');
+const navLinks = $('#navLinks');
+if (hamburger && navLinks) {
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('open');
+  });
+}
+
+// Reveal elements on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+$$('.reveal').forEach(el => observer.observe(el));
+
+// --- 5. LOOKBOOK SLIDER ---
+(function() {
+  const slides = $$('.lookbook__slide');
+  const dots = $$('.lookbook__nav-dot');
+  if(!slides.length) return;
+  let cur = 0;
+
+  function show(i) {
+    slides[cur].classList.remove('active');
+    if(dots[cur]) dots[cur].classList.remove('active');
+    cur = (i + slides.length) % slides.length;
+    slides[cur].classList.add('active');
+    if(dots[cur]) dots[cur].classList.add('active');
+    
+    const counter = $('#lookbookCounter');
+    if(counter) counter.textContent = `0${cur + 1} / 04`;
+  }
+
+  const nextBtn = $('#lookbookNext');
+  const prevBtn = $('#lookbookPrev');
+  if(nextBtn) nextBtn.addEventListener('click', () => show(cur + 1));
+  if(prevBtn) prevBtn.addEventListener('click', () => show(cur - 1));
+  
+  // Auto-play lookbook every 6 seconds
+  setInterval(() => show(cur + 1), 6000);
+})();
+
+// --- 6. FABRIC SLIDER ---
+(function() {
+  const track = $('#fabricTrack');
+  const slides = $$('.fabric__slide');
+  if(!track || !slides.length) return;
+  let current = 0;
+
+  const nextFab = $('#fabricNext');
+  const prevFab = $('#fabricPrev');
+
+  if(nextFab) {
+    nextFab.addEventListener('click', () => {
+      current = (current + 1) % slides.length;
+      track.scrollTo({ left: slides[current].offsetLeft - 48, behavior: 'smooth' });
+    });
+  }
+  if(prevFab) {
+    prevFab.addEventListener('click', () => {
+      current = (current - 1 + slides.length) % slides.length;
+      track.scrollTo({ left: slides[current].offsetLeft - 48, behavior: 'smooth' });
+    });
+  }
+})();
+</script>
+</body>
+</html>
